@@ -1,36 +1,182 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portfolio — Abdul Aziz Ka
 
-## Getting Started
+Portfolio personnel de développeur full-stack, construit avec **Next.js 16**, **TypeScript**, **Tailwind CSS v4** et **Framer Motion**.
 
-First, run the development server:
+🔗 [Voir en ligne](https://portefolio-abdoulaziz-ka.vercel.app/)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+---
+
+## 🚀 Stack technique
+
+| Technologie | Rôle |
+|-------------|------|
+| **Next.js 16** | Framework React avec App Router et Server Components |
+| **TypeScript** | Typage strict pour la fiabilité du code |
+| **Tailwind CSS v4** | Styling utility-first, configuration via `@theme` |
+| **Framer Motion** | Animations fluides et scroll-triggered |
+| **Lucide React** | Icônes d'interface |
+| **React Icons** | Icônes de marques (GitHub, LinkedIn) |
+| **Formspree** | Envoi de formulaire de contact sans backend |
+| **Vercel** | Hébergement et déploiement continu |
+
+---
+
+## 📁 Structure du projet
+
+```
+portfolio/
+├── app/
+│   ├── layout.tsx          # Root layout avec Inter font + metadata
+│   ├── page.tsx            # Page principale (assemblage des sections)
+│   └── globals.css         # Tailwind v4 config + custom theme
+├── components/
+│   ├── Navbar.tsx          # Navigation fixe avec blur backdrop
+│   ├── Hero.tsx            # Section d'accueil animée
+│   ├── About.tsx           # Présentation + stats animées
+│   ├── Skills.tsx          # Grille de compétences par catégorie
+│   ├── Projects.tsx        # Cartes de projets (vedette + secondaires)
+│   ├── Experience.tsx      # Timeline verticale animée
+│   ├── Contact.tsx         # Formulaire + infos de contact
+│   └── Footer.tsx          # Footer minimal
+├── lib/
+│   └── utils.ts            # Fonction utilitaire `cn()` (clsx + tailwind-merge)
+├── public/
+│   └── images/             # Screenshots et assets
+├── next.config.ts          # Config Next.js (export statique)
+├── postcss.config.mjs      # Config PostCSS pour Tailwind v4
+└── tsconfig.json           # Paths `@/*` configurés
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 🛠️ Installation
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Prérequis
 
-## Learn More
+- [Node.js](https://nodejs.org/) ≥ 18
+- [pnpm](https://pnpm.io/) (recommandé)
 
-To learn more about Next.js, take a look at the following resources:
+### Étapes
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+# 1. Cloner le repository
+git clone https://github.com/Azizka877/portfolio.git
+cd portfolio
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+# 2. Installer les dépendances
+pnpm install
 
-## Deploy on Vercel
+# 3. Lancer le serveur de développement
+pnpm dev
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+# 4. Ouvrir http://localhost:3000
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Build production
+
+```bash
+pnpm build
+```
+
+Le dossier `out/` est généré pour un déploiement statique.
+
+---
+
+## 🎨 Design system
+
+### Couleurs
+
+| Token | Valeur | Usage |
+|-------|--------|-------|
+| `background` | `#0a0a0a` | Fond principal (dark mode) |
+| `foreground` | `#f5f5f5` | Texte principal |
+| `card` | `#1e1e1e` | Fond des cartes |
+| `accent` | `#3b82f6` | Boutons, liens, highlights |
+| `muted` | `#a1a1aa` | Texte secondaire |
+| `border` | `#27272a` | Bordures subtiles |
+
+### Typographie
+
+- **Police** : Inter (Google Fonts)
+- **Hero** : 48–64px bold
+- **Titres de section** : 32px semibold
+- **Corps** : 16px regular, line-height 1.6
+
+---
+
+## ✨ Fonctionnalités
+
+- **Single-page** avec navigation fluide par ancres
+- **Animations** : fade-in, slide-up, hover glow, staggered reveal
+- **Responsive** : mobile-first, breakpoints md (768px)
+- **Dark mode natif** : palette conçue pour le dark
+- **Formulaire de contact fonctionnel** : via Formspree
+- **QR code intégré** : vers le portfolio (sur le CV)
+- **SEO optimisé** : metadata, balises sémantiques, performance
+
+---
+
+## 📝 Personnalisation
+
+### Modifier le formulaire de contact
+
+Dans `components/Contact.tsx`, remplace l'endpoint Formspree :
+
+```typescript
+const response = await fetch("https://formspree.io/f/TON_ID", {
+```
+
+Crée ton formulaire gratuit sur [formspree.io](https://formspree.io).
+
+### Ajouter un projet
+
+Dans `components/Projects.tsx`, ajoute un objet au tableau `projects` :
+
+```typescript
+{
+  title: "Mon Nouveau Projet",
+  description: "Description courte et impactante.",
+  tags: ["Next.js", "Django", "PostgreSQL"],
+  links: { github: "https://github.com/...", demo: "https://..." },
+  featured: false,
+}
+```
+
+### Modifier les couleurs
+
+Dans `app/globals.css`, ajuste les variables `@theme` :
+
+```css
+@theme {
+  --color-accent: #e85d04;  /* orange personnalisé */
+}
+```
+
+---
+
+## 🚀 Déploiement
+
+### Vercel (recommandé)
+
+```bash
+# Installer Vercel CLI
+pnpm add -g vercel
+
+# Se connecter
+vercel login
+
+# Déployer
+vercel --prod
+```
+
+Ou connecte directement ton repo GitHub sur [vercel.com](https://vercel.com) pour un déploiement automatique à chaque push.
+
+---
+
+## 📄 Licence
+
+MIT — Libre d'utilisation et de modification.
+
+---
+
+**Fait avec ❤️ par Abdul Aziz Ka**
