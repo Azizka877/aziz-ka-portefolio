@@ -96,7 +96,7 @@ export default function Contact() {
               <a href="https://github.com/Azizka877/" target="_blank" rel="noopener noreferrer" className="w-10 h-10 bg-card border border-border rounded-lg flex items-center justify-center hover:border-accent hover:text-accent transition-all">
                 <FaGithub size={18} />
               </a>
-              <a href="#" className="w-10 h-10 bg-card border border-border rounded-lg flex items-center justify-center hover:border-accent hover:text-accent transition-all">
+              <a href="https://www.linkedin.com/in/abdoul-aziz-ka-a5991129a/" className="w-10 h-10 bg-card border border-border rounded-lg flex items-center justify-center hover:border-accent hover:text-accent transition-all">
                 <FaLinkedin size={18} />
               </a>
             </div>
