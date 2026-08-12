@@ -43,6 +43,20 @@ const projects = [
     links: { github: "https://github.com/Azizka877/known-integration", demo: "https://javascript-integration-stage.vercel.app/" },
     featured: false,
   },
+  {
+    title: "MonAgence",
+    description: "Site complet d'agence immobilière intégré from scratch. Hero avec gradient, filtres de recherche dynamiques, grille de biens immobiliers avec cards détaillées (surface, pièces, prix), section features et formulaire de contact. Design responsive.",
+    tags: ["HTML5", "CSS3", "JavaScript", "Responsive Design", "Render"],
+    links: { github: "https://github.com/Azizka877/", demo: "https://my-agence.onrender.com" },
+    featured: false,
+  },
+  {
+    title: "Inventory Product",
+    description: "Application full-stack de gestion d'inventaire et de produits. Focus sur la logique métier Laravel : CRUD complet, relations entre entités, validation des données, authentification. Déployée sur Render.",
+    tags: ["Laravel", "PHP", "MySQL", "Blade", "Full-Stack"],
+    links: { github: "https://github.com/Azizka877/", demo: "https://inventory-product.onrender.com" },
+    featured: false,
+  },
 
 ];
 
