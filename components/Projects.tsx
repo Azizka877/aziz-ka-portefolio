@@ -19,7 +19,7 @@ const projects = [
     title: "Bakeli Training",
     description: "Module d'évaluation technique backend avec tests unitaires automatisés, génération d'exercices et sandboxing sécurisé.",
     tags: ["Django REST", "Python", "Tests Unitaires"],
-    links: { github: "https://github.com/Azizka877/", demo: "#" },
+    links: { github: "https://github.com/Azizka877/", demo: "https://school-training.bakeli.tech/" },
     featured: false,
   },
   {
@@ -36,6 +36,14 @@ const projects = [
     links: { github: "https://github.com/Azizka877/", demo: "https://senegal-api.fewnu.app/api-reference/endpoint/" },
     featured: false,
   },
+  {
+    title: "Known — Plateforme Éducative",
+    description: "Test technique d'intégration frontend (HTML/CSS/JS) pour Niane Technologie. Site responsive complet avec hero, grille d'enseignants, catalogue de cours et formulaire de contact. Ce test m'a valu l'acceptation du stage parmi plusieurs candidats.",
+    tags: ["HTML5", "CSS3", "JavaScript", "Responsive Design", "Vercel"],
+    links: { github: "https://github.com/Azizka877/known-integration", demo: "https://javascript-integration-stage.vercel.app/" },
+    featured: false,
+  },
+
 ];
 
 export default function Projects() {
