@@ -54,7 +54,7 @@ export default function Hero() {
           transition={{ duration: 0.6, delay: 0.35 }}
           className="text-accent/90 text-sm font-medium mb-10"
         >
-          Disponible pour un poste full stack en 100 % télétravail
+          Disponible pour un poste full stack en 100 % télétravail ou sur site (Thiès / Dakar)
         </motion.p>
 
         <motion.div
