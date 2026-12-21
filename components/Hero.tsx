@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowDown, Mail, ExternalLink } from "lucide-react";
+import { ArrowDown, Mail, ExternalLink, Download } from "lucide-react";
 import Link from "next/link";
 
 export default function Hero() {
@@ -42,17 +42,26 @@ export default function Hero() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.3 }}
-          className="text-muted max-w-2xl mx-auto mb-10 leading-relaxed"
+          className="text-muted max-w-2xl mx-auto mb-4 leading-relaxed"
         >
           21 mois d'activité technique sur des projets gouvernementaux et édtech.
           Spécialisé dans la livraison d'applications complètes, du frontend à la production cloud.
+        </motion.p>
+
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.35 }}
+          className="text-accent/90 text-sm font-medium mb-10"
+        >
+          Disponible pour un poste full stack en 100 % télétravail
         </motion.p>
 
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.4 }}
-          className="flex flex-col sm:flex-row items-center justify-center gap-4"
+          className="flex flex-col sm:flex-row items-center justify-center gap-4 flex-wrap"
         >
           <a
             href="#projects"
@@ -61,10 +70,17 @@ export default function Hero() {
             Voir mes projets <ExternalLink size={16} />
           </a>
           <a
+            href="/cv-abdoul-aziz-ka.pdf"
+            download="CV-Abdul-Aziz-Ka.pdf"
+            className="px-6 py-3 border border-border hover:border-accent text-foreground rounded-lg font-medium transition-all flex items-center gap-2"
+          >
+            Télécharger mon CV <Download size={16} />
+          </a>
+          <a
             href="#contact"
             className="px-6 py-3 border border-border hover:border-accent text-foreground rounded-lg font-medium transition-all flex items-center gap-2"
           >
-            Me contacter
+            Me contacter <Mail size={16} />
           </a>
         </motion.div>
 

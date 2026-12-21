@@ -7,7 +7,7 @@ import { Code2, Briefcase, GraduationCap, Globe } from "lucide-react";
 
 const stats = [
   { icon: Briefcase, value: "21", label: "mois d'activité" },
-  { icon: Code2, value: "4", label: "projets livrés" },
+  { icon: Code2, value: "9", label: "projets réalisés" },
   { icon: GraduationCap, value: "2", label: "diplômes" },
   { icon: Globe, value: "3", label: "stacks maîtrisées" },
 ];
@@ -36,9 +36,12 @@ export default function About() {
                 une reconversion réussie vers le développement web via Bakeli School of Technology.
               </p>
               <p>
-                Mon projet phare, <strong className="text-foreground">Pigeon Manager</strong>,
-                est une application métier complète (web + mobile) de gestion d'élevage de pigeons,
-                avec visualisation interactive, arbre généalogique et pipeline CI/CD sur AWS.
+                Trois projets phares en ligne : <strong className="text-foreground">Pigeon Manager</strong>,
+                une application métier complète de gestion de colombier avec volet génétique (calcul du COI,
+                pedigree en PDF avec QR code) ; <strong className="text-foreground">Wuro Am</strong>, une
+                plateforme immobilière full-stack avec messagerie intégrée et paiement en ligne (PayDunya) ;
+                et <strong className="text-foreground">Hoolare Shop</strong>, une marketplace avec paiement
+                séquestre et vérification des vendeurs — du frontend Next.js au backend Django modulaire.
               </p>
               <p>
                 Je combine rigueur analytique (héritée de la finance) avec une stack technique

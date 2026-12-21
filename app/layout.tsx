@@ -8,8 +8,29 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Abdul Aziz Ka | Full-Stack Developer",
-  description: "Portfolio de Abdul Aziz Ka — Développeur Full-Stack Next.js, Django, React Native",
+  title: "Abdul Aziz Ka | Développeur Full-Stack — Next.js · Django · React Native",
+  description:
+    "Portfolio de Abdul Aziz Ka — Développeur Full-Stack à Thiès (Sénégal). Next.js, TypeScript, Django REST, React Native, CI/CD. Disponible en 100 % télétravail.",
+  keywords: [
+    "développeur full stack",
+    "Sénégal",
+    "Dakar",
+    "télétravail",
+    "Next.js",
+    "React",
+    "TypeScript",
+    "Django",
+    "Abdul Aziz Ka",
+  ],
+  openGraph: {
+    title: "Abdul Aziz Ka | Développeur Full-Stack",
+    description:
+      "Développeur Full-Stack — Next.js, TypeScript, Django REST, React Native, CI/CD. Disponible en télétravail.",
+    type: "website",
+    locale: "fr_FR",
+    url: "https://aziz-ka-portefolio.vercel.app/",
+    siteName: "Portfolio — Abdul Aziz Ka",
+  },
 };
 
 export default function RootLayout({

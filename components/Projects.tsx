@@ -3,61 +3,99 @@
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
-import { Mail, ExternalLink, Smartphone, Monitor } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 import { FaGithub } from "react-icons/fa6";
 
-const projects = [
+interface ProjectLink {
+  github: string;
+  demo: string;
+}
+
+interface Project {
+  title: string;
+  description: string;
+  tags: string[];
+  links: ProjectLink;
+  featured?: boolean;
+}
+
+const projects: Project[] = [
   {
     title: "Pigeon Manager",
-    description: "Application métier complète de gestion d'élevage de pigeons. Visualisation interactive des cages, arbre généalogique, gestion des couples et reproductions.",
-    tags: ["Next.js 16", "React Native", "Django REST", "TanStack Query", "Zod", "Tailwind", "Docker", "CI/CD"],
-    links: { github: "https://github.com/Azizka877/", demo: "https://aziz-ka-portefolio.vercel.app/" },
+    description:
+      "Application web complète de gestion de colombier : pigeons, couples, reproductions, cages, ventes, santé et agenda — avec un volet génétique (calcul du COI, coefficient de consanguinité par la méthode tabulaire de Wright) et pedigree exporté en PDF avec QR code de partage. Interface Material 3 responsive (Next.js, Zustand), API Django REST documentée en Swagger, JWT avec rotation et liste noire, PostgreSQL sur Neon. Déploiement continu à chaque push : frontend sur Vercel, backend sur Render. Code de l'API : github.com/Azizka877/pigeon-manager-api",
+    tags: ["Next.js", "TypeScript", "Zustand", "Material 3", "Django REST", "PostgreSQL", "Swagger", "CI/CD"],
+    links: {
+      github: "https://github.com/Azizka877/pigeon-manager-frontend",
+      demo: "https://pigeon-manager-frontend.vercel.app/login",
+    },
     featured: true,
-    platforms: ["web", "mobile"],
+  },
+  {
+    title: "Wuro Am",
+    description:
+      "Plateforme immobilière full-stack qui digitalise tout le parcours d'une agence : annonces avec photos (Cloudinary) et localisation précise, recherche multi-critères synchronisée dans l'URL — partageable par simple lien, messagerie intégrée entre l'intéressé et l'annonceur, dossiers de location/achat, notifications et paiement en ligne via PayDunya. Authentification JWT avec refresh token en cookie HttpOnly (rotation et liste noire), PostgreSQL serverless sur Neon. « Wuro Am » signifie « ma maison » en pulaar — pensée pour le marché ouest-africain et la diaspora.",
+    tags: ["Next.js", "TypeScript", "Django REST", "PostgreSQL", "JWT", "PayDunya", "CI/CD"],
+    links: {
+      github: "https://github.com/Azizka877/",
+      demo: "https://wuro-am.vercel.app/",
+    }, // dépôt monagence-v2 privé — le rendre public puis remplacer par https://github.com/Azizka877/monagence-v2
+    featured: true,
+  },
+  {
+    title: "Hoolare Shop",
+    description:
+      "Marketplace de confiance pour le Sénégal, sans stock : le paiement séquestre protège les fonds jusqu'à la livraison et la fenêtre d'inspection, puis les reverse au vendeur — ou rembourse l'acheteur en cas de litige. Vérification des vendeurs (KYC), inscription par OTP, OTP de remise à usage unique à la livraison, gestion des litiges avec preuves, messagerie interne (bulles vocales) et avis vérifiés réservés aux acheteurs ayant réellement commandé. Monorepo Django 5.1 (10 apps métier, API /api/v1/ documentée en OpenAPI) + Next.js 16, tests E2E Playwright.",
+    tags: ["Next.js 16", "React 19", "TanStack Query", "Tailwind CSS 4", "Django 5.1", "DRF", "PostgreSQL", "Playwright"],
+    links: {
+      github: "https://github.com/Azizka877/hoolaare-shop",
+      demo: "https://hoolaare-shop.vercel.app/",
+    },
+    featured: true,
   },
   {
     title: "Bakeli Training",
-    description: "Module d'évaluation technique backend avec tests unitaires automatisés, génération d'exercices et sandboxing sécurisé.",
-    tags: ["Django REST", "Python", "Tests Unitaires"],
-    links: { github: "https://github.com/Azizka877/", demo: "https://school-training.bakeli.tech/" },
-    featured: false,
+    description:
+      "Module d'évaluation technique backend avec tests unitaires automatisés, génération d'exercices et sandboxing sécurisé.",
+    tags: ["Django REST", "Python", "Tests Unitaires", "Sandboxing"],
+    links: { github: "https://github.com/Azizka877/", demo: "https://school-training.bakeli.tech/" }, // repo privé - à remplacer
   },
   {
     title: "Plateformes Gouvernementales",
-    description: "Intégration frontend des sites du Ministère de la Communication, de l'Assemblée Nationale et de la Présidence.",
+    description:
+      "Intégration frontend des sites du Ministère de la Communication, de l'Assemblée Nationale et de la Présidence.",
     tags: ["Angular", "Tailwind CSS", "UI/UX", "Responsive"],
-    links: { github: "https://github.com/Azizka877/", demo: "https://www.mctn.sn/" },
-    featured: false,
+    links: { github: "https://github.com/Azizka877/", demo: "https://www.mctn.sn/" }, // code client non public
   },
   {
     title: "API Découpage Sénégal",
     description: "API REST de découpage administratif du Sénégal avec documentation technique complète.",
     tags: ["Laravel", "API REST", "Mintlify"],
-    links: { github: "https://github.com/Azizka877/", demo: "https://senegal-api.fewnu.app/api-reference/endpoint/" },
-    featured: false,
+    links: {
+      github: "https://github.com/Azizka877/ApiRegions",
+      demo: "https://senegal-api.fewnu.app/api-reference/endpoint/",
+    },
   },
   {
     title: "Known — Plateforme Éducative",
-    description: "Test technique d'intégration frontend (HTML/CSS/JS) pour Niane Technologie. Site responsive complet avec hero, grille d'enseignants, catalogue de cours et formulaire de contact. Ce test m'a valu l'acceptation du stage parmi plusieurs candidats.",
+    description:
+      "Test technique d'intégration frontend (HTML/CSS/JS) pour Niane Technologie. Site responsive complet avec hero, grille d'enseignants, catalogue de cours et formulaire de contact. Ce test m'a valu l'acceptation du stage parmi plusieurs candidats.",
     tags: ["HTML5", "CSS3", "JavaScript", "Responsive Design", "Vercel"],
-    links: { github: "https://github.com/Azizka877/known-integration", demo: "https://javascript-integration-stage.vercel.app/" },
-    featured: false,
-  },
-  {
-    title: "MonAgence",
-    description: "Site complet d'agence immobilière intégré from scratch. Hero avec gradient, filtres de recherche dynamiques, grille de biens immobiliers avec cards détaillées (surface, pièces, prix), section features et formulaire de contact. Design responsive.",
-    tags: ["HTML5", "CSS3", "JavaScript", "Responsive Design", "Render"],
-    links: { github: "https://github.com/Azizka877/", demo: "https://my-agence.onrender.com" },
-    featured: false,
+    links: {
+      github: "https://github.com/Azizka877/javascript_integration_stage",
+      demo: "https://javascript-integration-stage.vercel.app/",
+    },
   },
   {
     title: "Inventory Product",
-    description: "Application full-stack de gestion d'inventaire et de produits. Focus sur la logique métier Laravel : CRUD complet, relations entre entités, validation des données, authentification. Déployée sur Render.",
+    description:
+      "Application full-stack de gestion d'inventaire et de produits. Focus sur la logique métier Laravel : CRUD complet, relations entre entités, validation des données, authentification. Déployée sur Render.",
     tags: ["Laravel", "PHP", "MySQL", "Blade", "Full-Stack"],
-    links: { github: "https://github.com/Azizka877/", demo: "https://inventory-product.onrender.com" },
-    featured: false,
+    links: {
+      github: "https://github.com/Azizka877/InventoryProductLaravel",
+      demo: "https://inventory-product.onrender.com",
+    },
   },
-
 ];
 
 export default function Projects() {
@@ -105,24 +143,20 @@ export default function Projects() {
                         </span>
                       )}
                     </div>
-                    {project.platforms && (
-                      <div className="flex items-center gap-3 mb-3">
-                        <span className="flex items-center gap-1 text-xs text-muted">
-                          <Monitor size={12} /> Web
-                        </span>
-                        <span className="flex items-center gap-1 text-xs text-muted">
-                          <Smartphone size={12} /> Mobile
-                        </span>
-                      </div>
-                    )}
                   </div>
                   <div className="flex items-center gap-3">
                     <a href={project.links.github} target="_blank" rel="noopener noreferrer" className="text-muted hover:text-foreground transition-colors">
                       <FaGithub size={20} />
                     </a>
-                    <a href={project.links.demo} target="_blank" rel="noopener noreferrer" className="text-muted hover:text-foreground transition-colors">
-                      <ExternalLink size={20} />
-                    </a>
+                    {project.links.demo ? (
+                      <a href={project.links.demo} target="_blank" rel="noopener noreferrer" className="text-muted hover:text-foreground transition-colors">
+                        <ExternalLink size={20} />
+                      </a>
+                    ) : (
+                      <span title="Démo à venir" className="text-muted/40 cursor-not-allowed">
+                        <ExternalLink size={20} />
+                      </span>
+                    )}
                   </div>
                 </div>
 

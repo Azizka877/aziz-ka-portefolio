@@ -12,6 +12,7 @@ const navLinks = [
   { href: "#projects", label: "Projets" },
   { href: "#experience", label: "Expérience" },
   { href: "#contact", label: "Contact" },
+  { href: "/cv-abdoul-aziz-ka.pdf", label: "CV", download: true },
 ];
 
 export default function Navbar() {
@@ -44,7 +45,12 @@ export default function Navbar() {
             <a
               key={link.href}
               href={link.href}
-              className="text-sm text-muted hover:text-foreground transition-colors"
+              {...(link.download ? { download: "CV-Abdul-Aziz-Ka.pdf" } : {})}
+              className={`text-sm transition-colors ${
+                link.download
+                  ? "px-3 py-1.5 border border-border rounded-lg text-foreground hover:border-accent hover:text-accent"
+                  : "text-muted hover:text-foreground"
+              }`}
             >
               {link.label}
             </a>
@@ -78,7 +84,12 @@ export default function Navbar() {
                 key={link.href}
                 href={link.href}
                 onClick={() => setMobileOpen(false)}
-                className="text-sm text-muted hover:text-foreground transition-colors"
+                {...(link.download ? { download: "CV-Abdul-Aziz-Ka.pdf" } : {})}
+                className={`text-sm transition-colors ${
+                  link.download
+                    ? "px-3 py-1.5 border border-border rounded-lg text-foreground"
+                    : "text-muted hover:text-foreground"
+                }`}
               >
                 {link.label}
               </a>
