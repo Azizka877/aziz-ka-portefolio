@@ -7,8 +7,8 @@ import { ExternalLink } from "lucide-react";
 import { FaGithub } from "react-icons/fa6";
 
 interface ProjectLink {
-  github: string;
-  demo: string;
+  github?: string;
+  demo?: string;
 }
 
 interface Project {
@@ -37,7 +37,7 @@ const projects: Project[] = [
       "Plateforme immobilière full-stack qui digitalise tout le parcours d'une agence : annonces avec photos (Cloudinary) et localisation précise, recherche multi-critères synchronisée dans l'URL — partageable par simple lien, messagerie intégrée entre l'intéressé et l'annonceur, dossiers de location/achat, notifications et paiement en ligne via PayDunya. Authentification JWT avec refresh token en cookie HttpOnly (rotation et liste noire), PostgreSQL serverless sur Neon. « Wuro Am » signifie « ma maison » en pulaar — pensée pour le marché ouest-africain et la diaspora.",
     tags: ["Next.js", "TypeScript", "Django REST", "PostgreSQL", "JWT", "PayDunya", "CI/CD"],
     links: {
-      github: "https://github.com/Azizka877/",
+      github: "https://github.com/Azizka877/wuro-am",
       demo: "https://wuro-am.vercel.app/",
     }, 
     featured: true,
@@ -145,11 +145,11 @@ export default function Projects() {
                     </div>
                   </div>
                   <div className="flex items-center gap-3">
-                    <a href={project.links.github} target="_blank" rel="noopener noreferrer" className="text-muted hover:text-foreground transition-colors">
+                    <a href={project.links.github} target="_blank" rel="noopener noreferrer" aria-label={`Code source de ${project.title} sur GitHub`} className="text-muted hover:text-foreground transition-colors">
                       <FaGithub size={20} />
                     </a>
                     {project.links.demo ? (
-                      <a href={project.links.demo} target="_blank" rel="noopener noreferrer" className="text-muted hover:text-foreground transition-colors">
+                      <a href={project.links.demo} target="_blank" rel="noopener noreferrer" aria-label={`Voir la démo de ${project.title}`} className="text-muted hover:text-foreground transition-colors">
                         <ExternalLink size={20} />
                       </a>
                     ) : (
