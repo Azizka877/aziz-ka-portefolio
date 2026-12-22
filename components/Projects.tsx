@@ -58,14 +58,14 @@ const projects: Project[] = [
     description:
       "Module d'évaluation technique backend avec tests unitaires automatisés, génération d'exercices et sandboxing sécurisé.",
     tags: ["Django REST", "Python", "Tests Unitaires", "Sandboxing"],
-    links: { github: "https://github.com/Azizka877/", demo: "https://school-training.bakeli.tech/" }, // repo privé - à remplacer
+    links: {  demo: "https://school-training.bakeli.tech/" }, 
   },
   {
     title: "Plateformes Gouvernementales",
     description:
       "Intégration frontend des sites du Ministère de la Communication, de l'Assemblée Nationale et de la Présidence.",
     tags: ["Angular", "Tailwind CSS", "UI/UX", "Responsive"],
-    links: { github: "https://github.com/Azizka877/", demo: "https://www.mctn.sn/" }, // code client non public
+    links: {  demo: "https://www.mctn.sn/" }, 
   },
   {
     title: "API Découpage Sénégal",
@@ -145,9 +145,15 @@ export default function Projects() {
                     </div>
                   </div>
                   <div className="flex items-center gap-3">
-                    <a href={project.links.github} target="_blank" rel="noopener noreferrer" aria-label={`Code source de ${project.title} sur GitHub`} className="text-muted hover:text-foreground transition-colors">
-                      <FaGithub size={20} />
-                    </a>
+                    {project.links.github ? (
+                      <a href={project.links.github} target="_blank" rel="noopener noreferrer" aria-label={`Code source de ${project.title} sur GitHub`} className="text-muted hover:text-foreground transition-colors">
+                        <FaGithub size={20} />
+                      </a>
+                    ) : (
+                      <span title="Code source non public" className="text-muted/40 cursor-not-allowed">
+                        <FaGithub size={20} />
+                      </span>
+                    )}
                     {project.links.demo ? (
                       <a href={project.links.demo} target="_blank" rel="noopener noreferrer" aria-label={`Voir la démo de ${project.title}`} className="text-muted hover:text-foreground transition-colors">
                         <ExternalLink size={20} />
