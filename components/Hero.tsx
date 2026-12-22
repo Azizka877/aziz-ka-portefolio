@@ -91,6 +91,7 @@ export default function Hero() {
         >
           <motion.div
             animate={{ y: [0, 8, 0] }}
+            aria-hidden="true"
             transition={{ repeat: Infinity, duration: 2 }}
           >
             <ArrowDown className="text-muted" size={20} />

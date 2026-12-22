@@ -93,10 +93,10 @@ export default function Contact() {
             </div>
 
             <div className="flex items-center gap-4 pt-4">
-              <a href="https://github.com/Azizka877/" target="_blank" rel="noopener noreferrer" className="w-10 h-10 bg-card border border-border rounded-lg flex items-center justify-center hover:border-accent hover:text-accent transition-all">
+              <a href="https://github.com/Azizka877/" target="_blank" rel="noopener noreferrer" className="w-11 h-11 bg-card border border-border rounded-lg flex items-center justify-center hover:border-accent hover:text-accent transition-all">
                 <FaGithub size={18} />
               </a>
-              <a href="https://www.linkedin.com/in/abdoul-aziz-ka-a5991129a/" className="w-10 h-10 bg-card border border-border rounded-lg flex items-center justify-center hover:border-accent hover:text-accent transition-all">
+              <a href="https://www.linkedin.com/in/abdoul-aziz-ka-a5991129a/" className="w-11 h-11 bg-card border border-border rounded-lg flex items-center justify-center hover:border-accent hover:text-accent transition-all">
                 <FaLinkedin size={18} />
               </a>
             </div>
@@ -116,6 +116,7 @@ export default function Contact() {
                 type="text"
                 name="name"
                 placeholder="Votre nom"
+                aria-label="Votre nom"
                 value={formData.name}
                 onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                 className="w-full px-4 py-3 bg-card border border-border rounded-lg text-foreground placeholder:text-muted focus:outline-none focus:border-accent transition-colors"
@@ -127,6 +128,7 @@ export default function Contact() {
                 type="email"
                 name="email"
                 placeholder="Votre email"
+                aria-label="Votre email"
                 value={formData.email}
                 onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                 className="w-full px-4 py-3 bg-card border border-border rounded-lg text-foreground placeholder:text-muted focus:outline-none focus:border-accent transition-colors"
@@ -137,6 +139,7 @@ export default function Contact() {
               <textarea
                 name="message"
                 placeholder="Votre message"
+                aria-label="Votre message"
                 rows={4}
                 value={formData.message}
                 onChange={(e) => setFormData({ ...formData, message: e.target.value })}

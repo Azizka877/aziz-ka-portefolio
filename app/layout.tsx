@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
+import { MotionConfig } from "framer-motion";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -50,7 +51,7 @@ export default function RootLayout({
               '<style>[style*="opacity:0;"],[style$="opacity:0"]{opacity:1!important;transform:none!important}[style*="translateY(-100px)"]{transform:none!important}</style>',
           }}
         />
-        {children}
+        <MotionConfig reducedMotion="user">{children}</MotionConfig>
       </body>
     </html>
   );

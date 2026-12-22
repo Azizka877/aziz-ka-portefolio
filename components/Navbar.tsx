@@ -56,17 +56,22 @@ export default function Navbar() {
             </a>
           ))}
           <div className="flex items-center gap-4 ml-4 border-l border-border pl-4">
-            <a href="https://github.com/Azizka877/" target="_blank" rel="noopener noreferrer" className="text-muted hover:text-foreground transition-colors">
+            <a href="https://github.com/Azizka877/" target="_blank" rel="noopener noreferrer" aria-label="Profil GitHub de Abdul Aziz Ka" className="p-2.5 -m-2.5 text-muted hover:text-foreground transition-colors">
               <FaGithub size={18} />
             </a>
-            <a href="mailto:abdoulaziz.ka877@gmail.com" className="text-muted hover:text-foreground transition-colors">
+            <a href="mailto:abdoulaziz.ka877@gmail.com" aria-label="Envoyer un email à Abdul Aziz Ka" className="p-2.5 -m-2.5 text-muted hover:text-foreground transition-colors">
               <Mail size={18} />
             </a>
           </div>
         </div>
 
         {/* Mobile toggle */}
-        <button className="md:hidden text-foreground" onClick={() => setMobileOpen(!mobileOpen)}>
+        <button
+          aria-label={mobileOpen ? "Fermer le menu" : "Ouvrir le menu"}
+          aria-expanded={mobileOpen}
+          className="md:hidden text-foreground p-3 -m-3"
+          onClick={() => setMobileOpen(!mobileOpen)}
+        >
           {mobileOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
       </div>
@@ -85,9 +90,9 @@ export default function Navbar() {
                 href={link.href}
                 onClick={() => setMobileOpen(false)}
                 {...(link.download ? { download: "CV-Abdul-Aziz-Ka.pdf" } : {})}
-                className={`text-sm transition-colors ${
+                className={`text-sm transition-colors py-2.5 ${
                   link.download
-                    ? "px-3 py-1.5 border border-border rounded-lg text-foreground"
+                    ? "px-3 py-2.5 border border-border rounded-lg text-foreground"
                     : "text-muted hover:text-foreground"
                 }`}
               >
