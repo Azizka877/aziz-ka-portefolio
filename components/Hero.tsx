@@ -2,7 +2,6 @@
 
 import { motion } from "framer-motion";
 import { ArrowDown, Mail, ExternalLink, Download } from "lucide-react";
-import Link from "next/link";
 
 export default function Hero() {
   return (
@@ -44,8 +43,8 @@ export default function Hero() {
           transition={{ duration: 0.6, delay: 0.3 }}
           className="text-muted max-w-2xl mx-auto mb-4 leading-relaxed"
         >
-          21 mois d'activité technique sur des projets gouvernementaux et édtech.
-          Spécialisé dans la livraison d'applications complètes, du frontend à la production cloud.
+          21 mois d’activité technique sur des projets gouvernementaux et édtech.
+          Spécialisé dans la livraison d’applications complètes, du frontend à la production cloud.
         </motion.p>
 
         <motion.p

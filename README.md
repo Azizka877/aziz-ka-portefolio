@@ -2,7 +2,7 @@
 
 Portfolio personnel de développeur full-stack, construit avec **Next.js 16**, **TypeScript**, **Tailwind CSS v4** et **Framer Motion**.
 
-🔗 [Voir en ligne](https://portefolio-abdoulaziz-ka.vercel.app/)
+🔗 [Voir en ligne](https://aziz-ka-portefolio.vercel.app/)
 
 ---
 
@@ -24,27 +24,28 @@ Portfolio personnel de développeur full-stack, construit avec **Next.js 16**, *
 ## 📁 Structure du projet
 
 ```
-portfolio/
+aziz-ka-portefolio/
 ├── app/
-│   ├── layout.tsx          # Root layout avec Inter font + metadata
-│   ├── page.tsx            # Page principale (assemblage des sections)
-│   └── globals.css         # Tailwind v4 config + custom theme
+│   ├── layout.tsx           # Root layout avec Inter font + metadata
+│   ├── page.tsx             # Page principale (assemblage des sections)
+│   ├── globals.css          # Tailwind v4 config + custom theme
+│   ├── robots.ts            # robots.txt généré au build
+│   ├── sitemap.ts           # sitemap.xml généré au build
+│   └── opengraph-image.tsx  # Image de partage 1200×630 générée au build
 ├── components/
-│   ├── Navbar.tsx          # Navigation fixe avec blur backdrop
-│   ├── Hero.tsx            # Section d'accueil animée
-│   ├── About.tsx           # Présentation + stats animées
-│   ├── Skills.tsx          # Grille de compétences par catégorie
-│   ├── Projects.tsx        # Cartes de projets (vedette + secondaires)
-│   ├── Experience.tsx      # Timeline verticale animée
-│   ├── Contact.tsx         # Formulaire + infos de contact
-│   └── Footer.tsx          # Footer minimal
-├── lib/
-│   └── utils.ts            # Fonction utilitaire `cn()` (clsx + tailwind-merge)
+│   ├── Navbar.tsx           # Navigation fixe avec blur backdrop
+│   ├── Hero.tsx             # Section d'accueil animée
+│   ├── About.tsx            # Présentation + stats animées
+│   ├── Skills.tsx           # Grille de compétences par catégorie
+│   ├── Projects.tsx         # Cartes de projets (vedette + secondaires)
+│   ├── Experience.tsx       # Timeline verticale animée
+│   ├── Contact.tsx          # Formulaire + infos de contact
+│   └── Footer.tsx           # Footer minimal
 ├── public/
-│   └── images/             # Screenshots et assets
-├── next.config.ts          # Config Next.js (export statique)
-├── postcss.config.mjs      # Config PostCSS pour Tailwind v4
-└── tsconfig.json           # Paths `@/*` configurés
+│   └── cv-abdoul-aziz-ka.pdf  # CV téléchargeable
+├── next.config.ts           # Config Next.js (export statique)
+├── postcss.config.mjs       # Config PostCSS pour Tailwind v4
+└── tsconfig.json            # Paths `@/*` configurés
 ```
 
 ---
@@ -60,8 +61,8 @@ portfolio/
 
 ```bash
 # 1. Cloner le repository
-git clone https://github.com/Azizka877/portfolio.git
-cd portfolio
+git clone https://github.com/Azizka877/aziz-ka-portefolio.git
+cd aziz-ka-portefolio
 
 # 2. Installer les dépendances
 pnpm install

@@ -32,7 +32,7 @@ export default function About() {
             <div className="space-y-4 text-muted leading-relaxed">
               <p>
                 Développeur full-stack junior basé au Sénégal, avec un parcours atypique :
-                après un Master II en Audit et une Licence en Comptabilité, j'ai effectué
+                après un Master II en Audit et une Licence en Comptabilité, j’ai effectué
                 une reconversion réussie vers le développement web via Bakeli School of Technology.
               </p>
               <p>

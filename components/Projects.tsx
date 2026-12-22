@@ -39,7 +39,7 @@ const projects: Project[] = [
     links: {
       github: "https://github.com/Azizka877/",
       demo: "https://wuro-am.vercel.app/",
-    }, // dépôt monagence-v2 privé — le rendre public puis remplacer par https://github.com/Azizka877/monagence-v2
+    }, 
     featured: true,
   },
   {
