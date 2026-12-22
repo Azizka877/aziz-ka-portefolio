@@ -2,13 +2,12 @@
 
 import { motion } from "framer-motion";
 
-import { Code2, Briefcase, GraduationCap, Globe } from "lucide-react";
-
+import { Code2, Briefcase, GraduationCap, Landmark } from "lucide-react";
 const stats = [
   { icon: Briefcase, value: "21", label: "mois d'activité" },
-  { icon: Code2, value: "9", label: "projets réalisés" },
+  { icon: Code2, value: "8", label: "projets en ligne" },
+  { icon: Landmark, value: "2", label: "sites gouvernementaux" },
   { icon: GraduationCap, value: "2", label: "diplômes" },
-  { icon: Globe, value: "3", label: "stacks maîtrisées" },
 ];
 
 export default function About() {
