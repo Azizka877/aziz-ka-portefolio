@@ -44,6 +44,12 @@ export default function RootLayout({
   return (
     <html lang="fr" className="dark">
       <body className={`${inter.variable} font-sans`}>
+        <noscript
+          dangerouslySetInnerHTML={{
+            __html:
+              '<style>[style*="opacity:0;"],[style$="opacity:0"]{opacity:1!important;transform:none!important}[style*="translateY(-100px)"]{transform:none!important}</style>',
+          }}
+        />
         {children}
       </body>
     </html>

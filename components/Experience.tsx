@@ -1,8 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { useInView } from "framer-motion";
-import { useRef } from "react";
+
 
 const experiences = [
   {
@@ -32,15 +31,15 @@ const experiences = [
 ];
 
 export default function Experience() {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
+ 
 
   return (
-    <section id="experience" className="py-24 px-6 bg-card/30" ref={ref}>
+    <section id="experience" className="py-24 px-6 bg-card/30" >
       <div className="max-w-4xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
@@ -57,7 +56,8 @@ export default function Experience() {
             <motion.div
               key={index}
               initial={{ opacity: 0, x: index % 2 === 0 ? -30 : 30 }}
-              animate={isInView ? { opacity: 1, x: 0 } : {}}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, margin: "-100px" }}
               transition={{ duration: 0.5, delay: index * 0.15 }}
               className={`relative flex items-start gap-6 mb-12 ${
                 index % 2 === 0 ? "md:flex-row" : "md:flex-row-reverse"

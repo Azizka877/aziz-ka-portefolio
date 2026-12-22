@@ -1,8 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { useInView } from "framer-motion";
-import { useRef } from "react";
+
 
 const skillCategories = [
   {
@@ -20,15 +19,15 @@ const skillCategories = [
 ];
 
 export default function Skills() {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
+  
 
   return (
-    <section id="skills" className="py-24 px-6 bg-card/30" ref={ref}>
+    <section id="skills" className="py-24 px-6 bg-card/30" >
       <div className="max-w-6xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
@@ -45,7 +44,8 @@ export default function Skills() {
             <motion.div
               key={category.title}
               initial={{ opacity: 0, y: 30 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-100px" }}
               transition={{ duration: 0.5, delay: catIndex * 0.15 }}
               className="bg-card border border-border rounded-xl p-6 hover:border-accent/50 transition-all"
             >
