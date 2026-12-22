@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-
+import Image from "next/image";
 import { ExternalLink } from "lucide-react";
 import { FaGithub } from "react-icons/fa6";
 
@@ -15,6 +15,7 @@ interface Project {
   description: string;
   tags: string[];
   links: ProjectLink;
+  image?: string;
   featured?: boolean;
 }
 
@@ -28,6 +29,7 @@ const projects: Project[] = [
       github: "https://github.com/Azizka877/pigeon-manager-frontend",
       demo: "https://pigeon-manager-frontend.vercel.app/login",
     },
+    image: "/screenshots/pigeon-manager.jpg",
     featured: true,
   },
   {
@@ -39,6 +41,7 @@ const projects: Project[] = [
       github: "https://github.com/Azizka877/wuro-am",
       demo: "https://wuro-am.vercel.app/",
     }, 
+    image: "/screenshots/wuro-am.jpg",
     featured: true,
   },
   {
@@ -50,6 +53,7 @@ const projects: Project[] = [
       github: "https://github.com/Azizka877/hoolaare-shop",
       demo: "https://hoolaare-shop.vercel.app/",
     },
+    image: "/screenshots/hoolare-shop.jpg",
     featured: true,
   },
   {
@@ -58,13 +62,15 @@ const projects: Project[] = [
       "Module d'évaluation technique backend avec tests unitaires automatisés, génération d'exercices et sandboxing sécurisé.",
     tags: ["Django REST", "Python", "Tests Unitaires", "Sandboxing"],
     links: {  demo: "https://school-training.bakeli.tech/" }, 
+    image: "/screenshots/bakeli-training.jpg",
   },
   {
-    title: "Plateformes Gouvernementales",
+    title: "Plateformes Gouvernementales ",
     description:
       "Intégration frontend des sites du Ministère de la Communication, de l'Assemblée Nationale et de la Présidence.",
     tags: ["Angular", "Tailwind CSS", "UI/UX", "Responsive"],
-    links: {  demo: "https://www.mctn.sn/" }, 
+    links: {  demo: "https://www.mctn.sn/" },
+    image: "/screenshots/mctn.jpg",
   },
   {
     title: "API Découpage Sénégal",
@@ -74,6 +80,7 @@ const projects: Project[] = [
       github: "https://github.com/Azizka877/ApiRegions",
       demo: "https://senegal-api.fewnu.app/api-reference/endpoint/",
     },
+    image: "/screenshots/api-senegal.jpg",
   },
   {
     title: "Known — Plateforme Éducative",
@@ -84,16 +91,15 @@ const projects: Project[] = [
       github: "https://github.com/Azizka877/javascript_integration_stage",
       demo: "https://javascript-integration-stage.vercel.app/",
     },
+    image: "/screenshots/known.jpg",
   },
   {
-    title: "Inventory Product",
+    title: "Plateformes Gouvernementales (Assemblée Nationale)",
     description:
-      "Application full-stack de gestion d'inventaire et de produits. Focus sur la logique métier Laravel : CRUD complet, relations entre entités, validation des données, authentification. Déployée sur Render.",
-    tags: ["Laravel", "PHP", "MySQL", "Blade", "Full-Stack"],
-    links: {
-      github: "https://github.com/Azizka877/InventoryProductLaravel",
-      demo: "https://inventory-product.onrender.com",
-    },
+      "Intégration frontend des sites du Ministère de la Communication, de l'Assemblée Nationale et de la Présidence.",
+    tags: ["Angular", "Tailwind CSS", "UI/UX", "Responsive"],
+    links: {  demo: "https://www.assemblee.sn/" }, 
+    image: "/screenshots/assemblee-nationale.jpg",
   },
 ];
 
@@ -165,7 +171,24 @@ export default function Projects() {
                     )}
                   </div>
                 </div>
-
+                {project.image && (
+                  <a
+                    href={project.links.demo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Ouvrir la démo de ${project.title}`}
+                    className="block mb-5 overflow-hidden rounded-lg border border-border"
+                  >
+                    <Image
+                      src={project.image}
+                      alt={`Aperçu du projet ${project.title}`}
+                      width={1280}
+                      height={800}
+                      loading="lazy"
+                      className="w-full aspect-video object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                    />
+                  </a>
+                )}
                 <p className="text-muted mb-4 leading-relaxed">{project.description}</p>
 
                 <div className="flex flex-wrap gap-2">
