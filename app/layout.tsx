@@ -8,10 +8,12 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://aziz-ka-portefolio.vercel.app"),
   title: "Abdul Aziz Ka | Développeur Full-Stack — Next.js · Django · React Native",
   description:
     "Portfolio de Abdul Aziz Ka — Développeur Full-Stack à Thiès (Sénégal). Next.js, TypeScript, Django REST, React Native, CI/CD. Disponible en 100 % télétravail.",
-  keywords: [
+  alternates: { canonical: "/" },
+    keywords: [
     "développeur full stack",
     "Sénégal",
     "Dakar",
@@ -31,6 +33,7 @@ export const metadata: Metadata = {
     url: "https://aziz-ka-portefolio.vercel.app/",
     siteName: "Portfolio — Abdul Aziz Ka",
   },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({
