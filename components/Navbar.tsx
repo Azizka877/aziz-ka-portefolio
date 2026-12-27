@@ -7,11 +7,11 @@ import Link from "next/link";
 import { FaGithub } from "react-icons/fa";
 
 const navLinks = [
-  { href: "#about", label: "À propos" },
-  { href: "#skills", label: "Compétences" },
-  { href: "#projects", label: "Projets" },
-  { href: "#experience", label: "Expérience" },
-  { href: "#contact", label: "Contact" },
+  { href: "/#about", label: "À propos" },
+  { href: "/#skills", label: "Compétences" },
+  { href: "/#projects", label: "Projets" },
+  { href: "/#experience", label: "Expérience" },
+  { href: "/#contact", label: "Contact" },
   { href: "/cv-abdoul-aziz-ka.pdf", label: "CV", download: true },
 ];
 
