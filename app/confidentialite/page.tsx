@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
@@ -132,12 +133,12 @@ export default function ConfidentialitePage() {
           </p>
 
           <p className="mt-12">
-            <a
+            <Link
               href="/"
               className="text-sm text-accent hover:underline"
             >
               ← Retour à l&apos;accueil
-            </a>
+            </Link>
           </p>
         </div>
       </section>
