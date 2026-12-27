@@ -48,7 +48,7 @@ export default function ConditionsPage() {
           <h2 className="text-xl font-semibold mt-10 mb-3">3. Utilisation du site</h2>
           <p className="text-muted leading-relaxed mb-4">
             Ce site a pour unique finalité la présentation du parcours, des
-            compétences et des projets de l&apos;éditeur, en vue de opportunautés
+            compétences et des projets de l&apos;éditeur, en vue d&apos;opportunités
             professionnelles. Vous vous engagez à ne pas porter atteinte à son
             bon fonctionnement, à ne pas tenter d&apos;accéder indûment à ses
             ressources et à ne pas l&apos;utiliser à des fins frauduleuses.

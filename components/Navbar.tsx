@@ -80,7 +80,7 @@ export default function Navbar() {
       {mobileOpen && (
         <motion.div
           initial={{ opacity: 0, height: 0 }}
-          animate={{ opacity: 1, height: "auto" }
+          animate={{ opacity: 1, height: "auto" }}
           className="md:hidden bg-background/95 backdrop-blur-md border-b border-border"
         >
           <div className="px-6 py-4 flex flex-col gap-4">
